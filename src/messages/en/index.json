@@ -59,88 +59,87 @@
     "companies": {
       "tas": {
         "title": "Senior Software Engineer",
+        "summary": "Full-stack engineer on a healthcare SaaS platform for scheduling, clinical charting, billing and inventory. Work covers the database, the API, the UI and the shared component library.",
         "responsibilities": [
-          "Work end to end on four product areas of a U.S. healthcare SaaS platform (billing, multi-vendor drop shipments, requisitions, and inventory counts), writing the Postgres migrations, core-api services, domain events, and API contracts, then building the UI.",
-          "Rebuilt the billing suite with my team on the new platform as it moved over from a legacy app: encounters, invoices, payments, and statements, plus document uploads and bulk invoice sending.",
-          "Built multi-vendor drop shipments on a system that had only supported a single vendor, and the requisition flow from request through shipping, receiving, and reconciliation, with barcode scanning and lot-level traceability.",
-          "Built foundational pieces of the design system the entire platform ships on: the data grid, select, dialogs, and the virtualized select and grid that fixed a platform-wide performance ceiling. Took the platform from desktop-only to usable on a phone.",
-          "Own testing across the stack: Playwright integration, page, API, and visual-regression suites. Cut CI time with parallelized monorepo builds.",
-          "Review frontend PRs for architecture and fidelity to Figma designs.",
-          "Helped bring agentic development into the team's engineering process: wrote pre-PR review skills so problems get caught before a PR is even opened, set up automated Claude review on every PR, and built a hierarchical knowledge base that keeps coding agents productive in the codebase."
+          "Built most of the billing product from an empty screen: encounters, invoices, payments, statements and document uploads to S3. Billing staff now run the full encounter-to-payment cycle in one place instead of in manual and external tools.",
+          "Designed and built the inventory supply flow from database to UI (request, ship, receive, reconcile), with barcode scanning and lot-level traceability. Added multi-vendor drop shipments, so one purchasing agent handles several vendors in one flow.",
+          "Launched the first physical therapy workflow: patient records, a signed intake form and episodes of care. Wrote the idempotency standard behind it, so a double click or a lost response never creates a duplicate record.",
+          "Built the design-system components that every app uses (data grid, select, dialogs), plus a virtualized, screen-reader-accessible select that stays fast with thousands of options.",
+          "Introduced automated AI code review on every pull request and wrote the conventions the team's AI agents follow. Every PR gets a first review in minutes, before a human opens it.",
+          "Made CI faster and more honest. Cut typecheck time by two thirds and found 13 packages that the test command silently skipped. Fixed flaky browser tests at the root cause."
         ],
         "skills": [
           "TypeScript",
-          "Web Components",
-          "Node.js",
-          "REST APIs",
+          "Lit",
+          "Node.js (Express, NestJS)",
+          "PostgreSQL",
+          "Redis",
+          "AWS S3",
+          "Keycloak",
           "Playwright",
-          "Accessibility",
-          "Agentic Development",
-          "Storybook",
-          "Figma"
+          "Vitest",
+          "Jest"
         ]
       },
       "freelance": {
         "title": "Frontend Software Engineer",
+        "summary": "Frontend engineer on an ed-tech platform with 1,000+ students. Work covered the public landing pages and the application UI for students and admins.",
         "responsibilities": [
-          "Built the landing pages and application UI for an ed-tech platform serving 1,000+ students, with pages that drove thousands of conversions.",
-          "Streamlined student and admin workflows, removing manual steps from day-to-day operations.",
-          "Established the frontend architecture around React, React Query, and React Hook Form so the codebase stays maintainable as the product grows.",
-          "Worked directly with product stakeholders to turn business requirements into shippable, user-centered features."
+          "Built the landing pages that brought new students to the platform. The pages drove thousands of conversions.",
+          "Built the application UI that students and admins use, and removed manual steps from their daily work.",
+          "Set the frontend architecture: React Query for server data and React Hook Form for forms. Each new feature follows the same structure, so the code stays easy to change as the product grows.",
+          "Worked directly with product stakeholders and turned business requirements into shipped features."
         ],
         "skills": [
-          "React.js",
-          "Ant Design",
+          "React",
           "React Query",
-          "React Hook Form",
-          "Storybook",
-          "CSS",
-          "TypeScript"
+          "React Hook Form"
         ]
       },
       "bymycell": {
         "title": "Mid Software Engineer",
+        "summary": "Full-stack engineer on the software behind a genomics lab. Work covered the backend, the data layer, the database and the dashboards that the researchers use.",
         "responsibilities": [
-          "Built the React dashboards and reports that turn raw genomics lab results into something researchers can actually read.",
-          "Connected frontend and backend systems to make lab workflows traceable end to end, with fewer manual handoffs and errors.",
-          "Refactored 6+ legacy backend modules into a DDD architecture while keeping the old system running, without interrupting lab operations.",
-          "Added the unit and integration test suites the codebase was missing."
+          "Refactored 6+ legacy backend modules into a domain-driven design (DDD) architecture. The old system stayed in service the whole time, and lab operations never stopped.",
+          "Wrote the Python data layer on pandas. It turns sequencer output, CSV files and FASTQ files into the datasets behind the dashboards and reports.",
+          "Built the React dashboards and reports together with the researchers who use them. Raw genomics results became something that they can read.",
+          "Designed the MySQL schemas, wrote the migrations and fixed the slow queries as lab data volume grew.",
+          "Connected the frontend and backend systems, so each lab workflow is traceable from start to end. The lab has fewer manual handoffs and fewer errors."
         ],
         "skills": [
-          "React.js",
-          "Tailwind CSS",
+          "Python",
+          "pandas",
+          "React",
+          "MySQL",
           "TypeScript",
-          "DDD",
-          "Jest",
-          "Express.js",
-          "Docker",
-          "MySQL"
+          "Node.js",
+          "Express"
         ]
       },
       "take": {
         "title": "Mid Software Engineer",
+        "summary": "Engineer on the two products behind a network of 1,000+ smart retail coolers: the backoffice and a new connected-cooler platform.",
         "responsibilities": [
-          "Led and built the foundational architecture of the mobile-first backoffice that runs a network of 1,000+ smart retail coolers: order management, inventory control, promotions, fiscal reporting, and live operational dashboards used daily by internal teams and licensed operators.",
-          "Shipped the planogram builder behind a greenfield connected-cooler platform: drag-and-drop shelf composition, stackable product modeling, live door preview, and fleet-wide rollout scored against a computer-vision compliance model.",
-          "Ran releases for both products, reviewing and merging 274 pull requests to trunk, 75% of all merges on the newer platform, and owning the production hotfix path.",
-          "Wrote the frontend architecture standard the team built against: clean architecture with ports and adapters, the engineering conventions, and the definition of done.",
-          "Largest contributor to the shared design system, roughly 70 React and TypeScript components documented in Storybook and reused across teams.",
-          "Introduced end-to-end testing with Cypress, catching bugs before deploys instead of after, then extended CI to run the suite in parallel through Docker builds to AWS ECR.",
-          "Created accessible, interactive data visualizations for day-to-day operational decisions, covering sales, execution, demographics, and energy consumption."
+          "Built the backoffice that runs the cooler network: order management, inventory control, promotions, fiscal reporting and live operational dashboards. Internal teams and licensed operators used it every day.",
+          "Shipped the planogram builder for the new platform: drag-and-drop shelf composition, stackable products and a live door preview. Planograms deploy to the whole fleet, and a computer-vision model scores compliance.",
+          "Ran releases for both products. Reviewed and merged the pull requests to trunk (75% of all merges on the newer platform) and handled production hotfixes.",
+          "Wrote the frontend architecture standard that the team built against: clean architecture with ports and adapters, the engineering conventions and the definition of done.",
+          "Largest contributor to the shared design system: about 70 React and TypeScript components, documented in Storybook and reused across teams.",
+          "Introduced end-to-end tests with Cypress, so the team caught bugs before a deploy and not after. Extended CI to run the suite in parallel, with Docker builds to AWS ECR.",
+          "Built accessible, interactive charts for daily operational decisions: sales, execution, demographics and energy consumption."
         ],
         "skills": [
-          "React.js",
-          "Angular",
-          "AWS Amplify",
-          "Material UI",
-          "Redux",
+          "React",
+          "TypeScript",
+          "Storybook",
           "Cypress",
-          "Recharts",
-          "Storybook"
+          "Docker",
+          "AWS ECR"
         ]
       },
       "suave": {
         "title": "Software Engineer, Junior to Mid",
+        "summary": "Web engineer at a marketing agency. Work covered client websites, Next.js landing pages and a multi-tenant link platform.",
         "responsibilities": [
           "Shipped 10+ client websites and Next.js landing pages where load speed and conversion were the whole brief.",
           "Designed and built a multi-tenant link-aggregator platform (React + Express) serving multiple client brands from a single codebase.",

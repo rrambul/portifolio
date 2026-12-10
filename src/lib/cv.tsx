@@ -150,6 +150,8 @@ function ExperienceBlock({ t }: { t: Translator }) {
         // crash the download. The drift test fails CI on it first; this is the
         // runtime safety net.
         if (!hasCopy(t, copy)) return null;
+        // The role summary is site-only: on top of the bullets it pushes both
+        // locales onto a third page, and the bullets already say what it says.
         const responsibilities = t.raw(`${copy}.responsibilities`) as string[];
         const skills = t.raw(`${copy}.skills`) as string[];
         return (

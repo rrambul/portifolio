@@ -14,6 +14,7 @@ export function Experience() {
   const experiences = experienceData.map((exp) => ({
     ...exp,
     jobTitle: t(`companies.${exp.id}.title`),
+    summary: t(`companies.${exp.id}.summary`),
     responsibilities: t.raw(`companies.${exp.id}.responsibilities`) as string[],
     skills: t.raw(`companies.${exp.id}.skills`) as string[],
   }));
@@ -67,6 +68,7 @@ export function Experience() {
               {/* Release notes */}
               <div>
                 <h3 className="text-lg font-semibold">{exp.jobTitle}</h3>
+                <p className="mt-1.5 text-zinc-700 dark:text-zinc-300">{exp.summary}</p>
 
                 <ul className="mt-3 space-y-1.5">
                   {exp.responsibilities.map((note, idx) => (

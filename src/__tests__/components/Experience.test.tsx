@@ -48,6 +48,13 @@ describe("Experience", () => {
     }
   });
 
+  it("renders each role's summary", () => {
+    render(<Experience />);
+    for (const exp of experiences) {
+      expect(screen.getByText(`companies.${exp.id}.summary`)).toBeInTheDocument();
+    }
+  });
+
   it("renders responsibilities and skills from t.raw", () => {
     render(<Experience />);
     expect(screen.getAllByText("Built things").length).toBe(experiences.length);

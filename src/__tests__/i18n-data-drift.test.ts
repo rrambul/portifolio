@@ -35,13 +35,14 @@ describe.each(Object.entries(locales))("%s message keys", (_name, m) => {
     }
   });
 
-  it("resolves every experience's company copy (title + arrays)", () => {
+  it("resolves every experience's company copy (title, summary + arrays)", () => {
     for (const e of experiences) {
       const company = resolve(m.experience.companies, e.id) as
         | Record<string, unknown>
         | undefined;
       expect(company, `experience.companies.${e.id}`).toBeTruthy();
       expect(company?.title).toBeTypeOf("string");
+      expect(company?.summary, `experience.companies.${e.id}.summary`).toBeTypeOf("string");
       expect(Array.isArray(company?.responsibilities)).toBe(true);
       expect(Array.isArray(company?.skills)).toBe(true);
     }

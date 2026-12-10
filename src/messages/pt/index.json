@@ -59,88 +59,87 @@
     "companies": {
       "tas": {
         "title": "Engenheiro de Software Sênior",
+        "summary": "Engenheiro full-stack em uma plataforma SaaS de saúde para agendamento, prontuário clínico, faturamento e inventário. O trabalho cobre o banco de dados, a API, a UI e a biblioteca de componentes compartilhada.",
         "responsibilities": [
-          "Trabalho de ponta a ponta em quatro áreas de produto de uma plataforma SaaS de saúde americana (faturamento, drop shipments com múltiplos fornecedores, requisições e contagens de inventário), escrevendo as migrations do Postgres, os serviços da core-api, os eventos de domínio e os contratos de API, e depois construindo a UI.",
-          "Reconstruí com meu time a suíte de faturamento na nova plataforma, na migração a partir de um app legado: atendimentos, faturas, pagamentos e extratos, além do upload de documentos e do envio de faturas em lote.",
-          "Construí os drop shipments com múltiplos fornecedores em um sistema que só suportava um fornecedor, e o fluxo de requisições do pedido ao envio, recebimento e conciliação, com leitura de código de barras e rastreabilidade por lote.",
-          "Construí peças fundamentais do design system sobre o qual toda a plataforma é construída: o data grid, o select, os dialogs e as versões virtualizadas de select e grid que resolveram um teto de performance de toda a plataforma. Levei a plataforma de só desktop a utilizável no celular.",
-          "Cuido dos testes em toda a stack: suítes de integração, de página, de API e de regressão visual com Playwright. Reduzi o tempo de CI com builds paralelizados do monorepo.",
-          "Reviso PRs de frontend com foco em arquitetura e fidelidade aos designs do Figma.",
-          "Ajudei a trazer o desenvolvimento com agentes para o processo de engenharia do time: criei skills de revisão pré-PR para que problemas sejam pegos antes mesmo de o PR ser aberto, configurei a revisão automática do Claude em todo PR e montei uma base de conhecimento hierárquica que mantém os agentes de codificação produtivos no código."
+          "Construí a maior parte do produto de faturamento a partir de uma tela vazia: atendimentos, faturas, pagamentos, extratos e upload de documentos para o S3. A equipe de faturamento agora roda todo o ciclo, do atendimento ao pagamento, em um só lugar, em vez de em processos manuais e ferramentas externas.",
+          "Projetei e construí o fluxo de suprimentos do inventário do banco de dados à UI (pedido, envio, recebimento, conciliação), com leitura de código de barras e rastreabilidade por lote. Adicionei drop shipments com múltiplos fornecedores, para que um único comprador cuide de vários fornecedores no mesmo fluxo.",
+          "Lancei o primeiro fluxo de fisioterapia: cadastro de pacientes, formulário de admissão assinado e episódios de cuidado. Escrevi o padrão de idempotência por trás dele, para que um clique duplo ou uma resposta perdida nunca crie um registro duplicado.",
+          "Construí os componentes do design system que todos os apps usam (data grid, select, dialogs), além de um select virtualizado e acessível a leitores de tela que continua rápido com milhares de opções.",
+          "Introduzi a revisão de código automática por IA em todo pull request e escrevi as convenções que os agentes de IA do time seguem. Todo PR recebe uma primeira revisão em minutos, antes de uma pessoa abri-lo.",
+          "Deixei o CI mais rápido e mais honesto. Reduzi em dois terços o tempo de typecheck e encontrei 13 pacotes que o comando de testes pulava em silêncio. Corrigi testes de navegador instáveis na causa raiz."
         ],
         "skills": [
           "TypeScript",
-          "Web Components",
-          "Node.js",
-          "APIs REST",
+          "Lit",
+          "Node.js (Express, NestJS)",
+          "PostgreSQL",
+          "Redis",
+          "AWS S3",
+          "Keycloak",
           "Playwright",
-          "Acessibilidade",
-          "Desenvolvimento com agentes",
-          "Storybook",
-          "Figma"
+          "Vitest",
+          "Jest"
         ]
       },
       "freelance": {
         "title": "Engenheiro de Software Frontend",
+        "summary": "Engenheiro frontend em uma plataforma de ed-tech com mais de 1.000 alunos. O trabalho cobriu as landing pages públicas e a UI da aplicação para alunos e administradores.",
         "responsibilities": [
-          "Construí as landing pages e a interface da aplicação de uma plataforma de educação que atende mais de 1.000 alunos, com páginas que geraram milhares de conversões.",
-          "Simplifiquei fluxos de alunos e administrativos, eliminando etapas manuais da operação do dia a dia.",
-          "Estruturei a arquitetura frontend com React, React Query e React Hook Form para o código se manter saudável conforme o produto cresce.",
-          "Trabalhei direto com stakeholders de produto, transformando requisitos de negócio em features centradas no usuário."
+          "Construí as landing pages que trouxeram novos alunos para a plataforma. As páginas geraram milhares de conversões.",
+          "Construí a UI da aplicação que alunos e administradores usam, e eliminei etapas manuais do trabalho diário deles.",
+          "Defini a arquitetura do frontend: React Query para dados do servidor e React Hook Form para formulários. Cada nova feature segue a mesma estrutura, então o código continua fácil de mudar conforme o produto cresce.",
+          "Trabalhei diretamente com os stakeholders de produto e transformei requisitos de negócio em features entregues."
         ],
         "skills": [
-          "React.js",
-          "Ant Design",
+          "React",
           "React Query",
-          "React Hook Form",
-          "Storybook",
-          "CSS",
-          "TypeScript"
+          "React Hook Form"
         ]
       },
       "bymycell": {
         "title": "Engenheiro de Software Pleno",
+        "summary": "Engenheiro full-stack no software por trás de um laboratório de genômica. O trabalho cobriu o backend, a camada de dados, o banco de dados e os dashboards que os pesquisadores usam.",
         "responsibilities": [
-          "Construí os dashboards e relatórios em React que transformam resultados brutos de análises genômicas em algo que pesquisadores conseguem ler.",
-          "Integrei frontend e backend para dar rastreabilidade de ponta a ponta aos fluxos do laboratório, com menos passos manuais e menos erros.",
-          "Refatorei mais de 6 módulos legados do backend para uma arquitetura DDD mantendo o sistema antigo no ar, sem interromper a operação do laboratório.",
-          "Adicionei as suítes de testes unitários e de integração que faltavam no código."
+          "Refatorei mais de 6 módulos legados do backend para uma arquitetura de domain-driven design (DDD). O sistema antigo continuou em operação o tempo todo, e as operações do laboratório nunca pararam.",
+          "Escrevi a camada de dados em Python com pandas. Ela transforma a saída do sequenciador, arquivos CSV e arquivos FASTQ nos datasets por trás dos dashboards e relatórios.",
+          "Construí os dashboards e relatórios em React junto com os pesquisadores que os usam. Resultados brutos de genômica viraram algo que eles conseguem ler.",
+          "Projetei os schemas do MySQL, escrevi as migrations e corrigi as queries lentas conforme o volume de dados do laboratório crescia.",
+          "Conectei os sistemas de frontend e backend, para que cada fluxo do laboratório seja rastreável do início ao fim. O laboratório tem menos repasses manuais e menos erros."
         ],
         "skills": [
-          "React.js",
-          "Tailwind CSS",
+          "Python",
+          "pandas",
+          "React",
+          "MySQL",
           "TypeScript",
-          "DDD",
-          "Jest",
-          "Express.js",
-          "Docker",
-          "MySQL"
+          "Node.js",
+          "Express"
         ]
       },
       "take": {
         "title": "Engenheiro de Software Pleno",
+        "summary": "Engenheiro nos dois produtos por trás de uma rede de mais de 1.000 coolers inteligentes de varejo: o backoffice e uma nova plataforma de coolers conectados.",
         "responsibilities": [
-          "Liderei e construí a arquitetura base do backoffice mobile first que opera uma rede de mais de 1.000 coolers inteligentes de varejo: gestão de pedidos, controle de estoque, promoções, relatórios fiscais e dashboards operacionais em tempo real usados todos os dias por times internos e operadores licenciados.",
-          "Entreguei o construtor de planogramas por trás de uma plataforma greenfield de coolers conectados: composição de prateleiras com drag-and-drop, modelagem de produtos empilháveis, preview da porta em tempo real e rollout para toda a frota avaliado por um modelo de visão computacional de compliance.",
-          "Cuidei dos releases dos dois produtos, revisando e integrando 274 pull requests na trunk, 75% de todos os merges da plataforma mais nova, e assumindo o caminho de hotfix em produção.",
+          "Construí o backoffice que opera a rede de coolers: gestão de pedidos, controle de estoque, promoções, relatórios fiscais e dashboards operacionais em tempo real. Times internos e operadores licenciados o usavam todos os dias.",
+          "Entreguei o construtor de planogramas da nova plataforma: composição de prateleiras com drag-and-drop, produtos empilháveis e preview da porta em tempo real. Os planogramas vão para toda a frota, e um modelo de visão computacional avalia o compliance.",
+          "Cuidei dos releases dos dois produtos. Revisei e integrei os pull requests na trunk (75% de todos os merges da plataforma mais nova) e cuidei dos hotfixes em produção.",
           "Escrevi o padrão de arquitetura frontend que o time seguia: clean architecture com ports and adapters, as convenções de engenharia e a definition of done.",
-          "Maior contribuidor do design system compartilhado, com cerca de 70 componentes React e TypeScript documentados no Storybook e reusados entre times.",
-          "Introduzi testes end-to-end com Cypress, pegando bugs antes do deploy e não depois, e depois estendi o CI para rodar a suíte em paralelo com builds Docker para o AWS ECR.",
-          "Criei visualizações de dados acessíveis e interativas para as decisões operacionais do dia a dia, cobrindo vendas, execução, demografia e consumo de energia."
+          "Maior contribuidor do design system compartilhado: cerca de 70 componentes React e TypeScript, documentados no Storybook e reusados entre times.",
+          "Introduzi testes end-to-end com Cypress, para que o time pegasse bugs antes do deploy e não depois. Estendi o CI para rodar a suíte em paralelo, com builds Docker para o AWS ECR.",
+          "Construí gráficos acessíveis e interativos para as decisões operacionais do dia a dia: vendas, execução, demografia e consumo de energia."
         ],
         "skills": [
-          "React.js",
-          "Angular",
-          "AWS Amplify",
-          "Material UI",
-          "Redux",
+          "React",
+          "TypeScript",
+          "Storybook",
           "Cypress",
-          "Recharts",
-          "Storybook"
+          "Docker",
+          "AWS ECR"
         ]
       },
       "suave": {
         "title": "Engenheiro de Software, Júnior a Pleno",
+        "summary": "Engenheiro web em uma agência de marketing. O trabalho cobriu sites de clientes, landing pages em Next.js e uma plataforma multi-tenant de links.",
         "responsibilities": [
           "Entreguei mais de 10 sites e landing pages em Next.js para clientes da agência, em que velocidade de carregamento e conversão eram o briefing inteiro.",
           "Projetei e construí uma plataforma multi-tenant de agregação de links (React + Express), servindo várias marcas a partir de um único código.",
