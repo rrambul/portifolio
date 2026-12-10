@@ -89,6 +89,13 @@ export const learning: LearningEntry[] = [
     source: "strategizeyourcareer.com",
   },
   {
+    date: "2026-12-10",
+    title: "The 4+1 View Model of Architecture",
+    url: "https://mbafullcycle.s3.us-east-1.amazonaws.com/system-design/The_41_View_Model_of_Architecture.pdf",
+    type: "paper",
+    source: "Philippe Kruchten",
+  },
+  {
     date: "2026-11-05",
     title: "Petals: Collaborative Inference and Fine-tuning of Large Models",
     url: "https://aclanthology.org/2023.acl-demo.54/",
