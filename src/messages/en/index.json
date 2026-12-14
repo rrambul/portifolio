@@ -23,7 +23,7 @@
   },
   "hero": {
     "title": "Renan Rambul",
-    "taglineShort": "Building awesome products, helping great teams ship things they're proud of.",
+    "taglineShort": "I build healthcare software end to end, from the database to the design system it ships on.",
     "currentlyAt": "Currently at Translational Analytics & Statistics",
     "statusShipping": "shipping",
     "latest": "latest",
@@ -32,13 +32,14 @@
     "logAgents": "Shipped automated AI code review on every PR.",
     "logLearning": "Learning context engineering and MCP.",
     "fullLog": "full log",
-    "downloadCV": "Download CV",
-    "cta": "Get in touch",
-    "scrollDown": "Scroll to about section"
+    "downloadCV": "Download CV (PDF)",
+    "cta": "Get in touch"
   },
   "about": {
     "title": "About Me",
+    "headline": "I own features end to end",
     "content": "Software engineer with 7+ years in startups, across healthcare SaaS, smart retail and connected hardware, genomics lab software, ed-tech and agency web work. I work mostly in TypeScript, React, Next.js, Node.js and NestJS, and I usually own features end to end, from the architecture to the UI. At TAS I've also helped bring AI into how we build: pre-PR review skills, automated Claude review on every PR, and structured knowledge for coding agents. I move fast without cutting corners, and I care about code that's still easy to change years later.",
+    "lead": "Software engineer with 7+ years in startups, across healthcare SaaS, smart retail and connected hardware, genomics lab software, ed-tech and agency web work. I usually own features end to end, from the architecture to the UI, and I care about code that's still easy to change years later.",
     "personal": {
       "title": "Personal",
       "content": "I read constantly, mostly other people's postmortems and architecture writeups. The gym happens on a schedule I actually keep. Side projects are how I learn: Fortuna and Mindforge both started as something I wanted and could not find."
@@ -54,8 +55,17 @@
   },
   "experience": {
     "title": "Professional Experience",
+    "headline": "What I shipped, newest first",
     "releases": "{count, plural, one {# release} other {# releases}}",
     "current": "shipping",
+    "present": "Present",
+    "modes": {
+      "remote": "Remote",
+      "onsite": "On-site",
+      "hybrid": "Hybrid"
+    },
+    "showMore": "{count, plural, one {Show # more} other {Show # more}}",
+    "showLess": "Show less",
     "companies": {
       "tas": {
         "title": "Senior Software Engineer",
@@ -161,7 +171,8 @@
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "The tools I reach for, grouped by where they live in the stack.",
+    "headline": "The tools I reach for",
+    "subtitle": "Grouped by where they live in the stack.",
     "frontend": "Frontend",
     "ai": "AI & Agents",
     "backend": "Backend",
@@ -169,8 +180,7 @@
     "testing": "Testing",
     "stats": {
       "prs": "PRs merged building healthcare SaaS at TAS",
-      "trunk": "PRs merged to trunk at Take, 75% of every merge on that platform",
-      "stars": "GitHub stars on Animavita, the open-source project I contribute to"
+      "trunk": "PRs merged to trunk at Take, 75% of every merge on that platform"
     },
     "community": {
       "title": "Community",
@@ -179,6 +189,7 @@
   },
   "education": {
     "title": "Education",
+    "headline": "Self-taught first, formal second",
     "subtitle": "I taught myself to program, from documentation, other people's code and things that broke in production. The formal part came after seven years of shipping, not before it.",
     "inProgress": "studying",
     "entries": {
@@ -225,40 +236,35 @@
   },
   "footer": {
     "aboutText": "Software engineer building healthcare software and the design system it ships on.",
-    "aboutLink": "About",
-    "experienceLink": "Experience",
-    "projectsLink": "Projects & Contributions",
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "build": "build {commit}"
   },
   "contact": {
-    "title": "Get in Touch",
-    "description": "If you have a question or want to work together, send a message below.",
+    "title": "Write to me",
+    "description": "If you have a question or want to work together, write below or email me at <link>{email}</link>.",
     "form": {
-      "name": "Your Name",
-      "email": "Your Email",
+      "name": "Name",
+      "email": "Email",
       "message": "Message",
-      "placeholder": {
-        "name": "John Doe",
-        "email": "john@example.com",
-        "message": "Your message here..."
-      },
       "error": {
-        "nameRequired": "Name is required",
-        "emailRequired": "Email is required",
-        "emailInvalid": "Please enter a valid email",
-        "messageRequired": "Message is required",
-        "messageShort": "Message is too short"
+        "nameRequired": "Add your name.",
+        "emailRequired": "Add your email so I can reply.",
+        "emailInvalid": "That email looks incomplete: check the @ and the domain.",
+        "messageRequired": "Write a message.",
+        "messageShort": "Messages need at least {min} characters."
       },
-      "submit": "Send Message",
+      "submit": "Send message",
       "sending": "Sending...",
-      "success": "Message Sent!",
-      "successMessage": "Thank you for your message. I'll get back to you soon!",
-      "errorTitle": "Oops!",
-      "errorMessage": "Something went wrong. Please try again later."
+      "success": "Message sent",
+      "successMessage": "Thanks for writing. I'll reply by email.",
+      "sendAnother": "Send another message",
+      "errorTitle": "Your message did not send.",
+      "errorMessage": "Everything you wrote is still in the form. Try again, or email me at <link>{email}</link>."
     }
   },
   "projects": {
     "title": "Projects & Contributions",
+    "headline": "Side projects and open source",
     "subtitle": "Products and open-source work I've built and contributed to",
     "liveDemo": "Live Demo",
     "sourceCode": "Source Code",
@@ -284,10 +290,6 @@
     "animavita": {
       "title": "Animavita",
       "description": "Trigger life-saving alerts, register animals for adoption and find the nearest pet looking for a home. An open-source project with 739+ stars and 318+ forks on GitHub."
-    },
-    "portfolio": {
-      "title": "Personal Portfolio",
-      "description": "This site: Next.js 16, responsive, with a dark/light theme, EN/PT internationalization, animated sections with Framer Motion, and a contact form."
     }
   },
   "interests": {
@@ -307,8 +309,8 @@
     }
   },
   "theme": {
-    "light": "Light",
-    "dark": "Dark"
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
   },
   "language": {
     "label": "Language"

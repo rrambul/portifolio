@@ -23,7 +23,7 @@
   },
   "hero": {
     "title": "Renan Rambul",
-    "taglineShort": "Construindo produtos incríveis, ajudando ótimos times a entregar coisas que dão orgulho.",
+    "taglineShort": "Construo software de saúde de ponta a ponta, do banco de dados ao design system em que ele roda.",
     "currentlyAt": "Atualmente na Translational Analytics & Statistics",
     "statusShipping": "entregando",
     "latest": "recentes",
@@ -32,13 +32,14 @@
     "logAgents": "Coloquei revisão de código com IA automática em cada PR.",
     "logLearning": "Estudando context engineering e MCP.",
     "fullLog": "log completo",
-    "downloadCV": "Baixar CV",
-    "cta": "Entre em contato",
-    "scrollDown": "Rolar para a seção sobre"
+    "downloadCV": "Baixar CV (PDF)",
+    "cta": "Entre em contato"
   },
   "about": {
     "title": "Sobre Mim",
+    "headline": "Assumo features de ponta a ponta",
     "content": "Engenheiro de software com mais de 7 anos em startups, passando por SaaS de saúde, varejo inteligente e hardware conectado, software de laboratório de genômica, edtech e projetos web de agência. Trabalho principalmente com TypeScript, React, Next.js, Node.js e NestJS, e costumo assumir features de ponta a ponta, da arquitetura à interface. Na TAS também ajudei a trazer IA para o jeito como a gente constrói: skills de revisão pré-PR, revisão automática do Claude em todo PR e conhecimento estruturado para agentes de código. Trabalho rápido sem cortar caminho, e me importo com código que continue fácil de mudar anos depois.",
+    "lead": "Engenheiro de software com mais de 7 anos em startups, passando por SaaS de saúde, varejo inteligente e hardware conectado, software de laboratório de genômica, edtech e projetos web de agência. Costumo assumir features de ponta a ponta, da arquitetura à interface, e me importo com código que continue fácil de mudar anos depois.",
     "personal": {
       "title": "Pessoal",
       "content": "Leio muito, principalmente postmortem e texto de arquitetura dos outros. A academia acontece numa rotina que eu realmente cumpro. Projeto paralelo é como eu aprendo: Fortuna e Mindforge nasceram de coisas que eu queria que existissem e não achei."
@@ -54,8 +55,17 @@
   },
   "experience": {
     "title": "Experiência Profissional",
+    "headline": "O que entreguei, do mais recente ao mais antigo",
     "releases": "{count, plural, one {# lançamento} other {# lançamentos}}",
     "current": "entregando",
+    "present": "Atual",
+    "modes": {
+      "remote": "Remoto",
+      "onsite": "Presencial",
+      "hybrid": "Híbrido"
+    },
+    "showMore": "{count, plural, one {Mostrar mais #} other {Mostrar mais #}}",
+    "showLess": "Mostrar menos",
     "companies": {
       "tas": {
         "title": "Engenheiro de Software Sênior",
@@ -161,7 +171,8 @@
   },
   "skills": {
     "title": "Habilidades",
-    "subtitle": "As ferramentas que uso, organizadas por onde vivem na stack.",
+    "headline": "As ferramentas que uso",
+    "subtitle": "Organizadas por onde vivem na stack.",
     "frontend": "Frontend",
     "ai": "IA & Agentes",
     "backend": "Backend",
@@ -169,8 +180,7 @@
     "testing": "Testes",
     "stats": {
       "prs": "PRs mergeados construindo SaaS de saúde na TAS",
-      "trunk": "PRs mergeados na trunk na Take, 75% de todos os merges daquela plataforma",
-      "stars": "estrelas no GitHub no Animavita, o projeto open source em que contribuo"
+      "trunk": "PRs mergeados na trunk na Take, 75% de todos os merges daquela plataforma"
     },
     "community": {
       "title": "Comunidade",
@@ -179,6 +189,7 @@
   },
   "education": {
     "title": "Formação",
+    "headline": "Autodidata primeiro, formal depois",
     "subtitle": "Aprendi a programar sozinho, na documentação, no código dos outros e nas coisas que quebraram em produção. A parte formal veio depois de sete anos entregando, não antes.",
     "inProgress": "estudando",
     "entries": {
@@ -219,46 +230,41 @@
       "book": "Livro",
       "course": "Curso",
       "podcast": "Podcast",
-      "paper": "Artigo científico"
+      "paper": "Paper"
     },
     "count": "{count, plural, one {# entrada} other {# entradas}}"
   },
   "footer": {
     "aboutText": "Engenheiro de software construindo software de saúde e o design system em que ele roda.",
-    "aboutLink": "Sobre",
-    "experienceLink": "Experiência",
-    "projectsLink": "Projetos & Contribuições",
-    "copyright": "Todos os direitos reservados."
+    "copyright": "Todos os direitos reservados.",
+    "build": "build {commit}"
   },
   "contact": {
-    "title": "Entre em Contato",
-    "description": "Se você tem uma pergunta ou quer trabalhar junto, mande uma mensagem abaixo.",
+    "title": "Fale comigo",
+    "description": "Se você tem uma pergunta ou quer trabalhar junto, escreva abaixo ou me mande um email em <link>{email}</link>.",
     "form": {
-      "name": "Seu Nome",
-      "email": "Seu Email",
+      "name": "Nome",
+      "email": "Email",
       "message": "Mensagem",
-      "placeholder": {
-        "name": "João Silva",
-        "email": "joao@exemplo.com",
-        "message": "Sua mensagem aqui..."
-      },
       "error": {
-        "nameRequired": "Nome é obrigatório",
-        "emailRequired": "Email é obrigatório",
-        "emailInvalid": "Por favor, insira um email válido",
-        "messageRequired": "Mensagem é obrigatória",
-        "messageShort": "Mensagem é muito curta"
+        "nameRequired": "Informe seu nome.",
+        "emailRequired": "Informe seu email para eu poder responder.",
+        "emailInvalid": "Esse email parece incompleto: confira o @ e o domínio.",
+        "messageRequired": "Escreva uma mensagem.",
+        "messageShort": "A mensagem precisa de pelo menos {min} caracteres."
       },
-      "submit": "Enviar Mensagem",
+      "submit": "Enviar mensagem",
       "sending": "Enviando...",
-      "success": "Mensagem Enviada!",
-      "successMessage": "Obrigado pela sua mensagem. Entrarei em contato em breve!",
-      "errorTitle": "Ops!",
-      "errorMessage": "Algo deu errado. Por favor, tente novamente mais tarde."
+      "success": "Mensagem enviada",
+      "successMessage": "Obrigado por escrever. Respondo por email.",
+      "sendAnother": "Enviar outra mensagem",
+      "errorTitle": "Sua mensagem não foi enviada.",
+      "errorMessage": "Tudo o que você escreveu continua no formulário. Tente de novo ou me mande um email em <link>{email}</link>."
     }
   },
   "projects": {
     "title": "Projetos & Contribuições",
+    "headline": "Projetos paralelos e open source",
     "subtitle": "Produtos e trabalhos open-source que construí e contribuí",
     "liveDemo": "Demo ao Vivo",
     "sourceCode": "Código Fonte",
@@ -284,10 +290,6 @@
     "animavita": {
       "title": "Animavita",
       "description": "Dispare alertas que salvam vidas, registre animais para adoção e encontre o pet mais próximo procurando um lar. Projeto open-source com 739+ estrelas e 318+ forks no GitHub."
-    },
-    "portfolio": {
-      "title": "Portfólio Pessoal",
-      "description": "Este site: Next.js 16, responsivo, com tema claro/escuro, internacionalização (EN/PT), seções animadas com Framer Motion e formulário de contato."
     }
   },
   "interests": {
@@ -307,8 +309,8 @@
     }
   },
   "theme": {
-    "light": "Claro",
-    "dark": "Escuro"
+    "switchToLight": "Mudar para o tema claro",
+    "switchToDark": "Mudar para o tema escuro"
   },
   "language": {
     "label": "Idioma"

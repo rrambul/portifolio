@@ -14,6 +14,7 @@ import { education } from "@/data/education";
 import type { Locale } from "@/i18n/config";
 import { messagesFor } from "@/i18n/messages";
 import { displayUrl } from "@/lib/url";
+import { formatPeriod, formatPlace } from "@/lib/period";
 
 /**
  * The CV is the site's content in a second medium: the same identity from
@@ -140,7 +141,7 @@ function Header({ locale }: { locale: Locale }) {
   );
 }
 
-function ExperienceBlock({ t }: { t: Translator }) {
+function ExperienceBlock({ t, locale }: { t: Translator; locale: Locale }) {
   return (
     <>
       <SectionTitle>{t("experience.title")}</SectionTitle>
@@ -160,9 +161,13 @@ function ExperienceBlock({ t }: { t: Translator }) {
               <Text style={styles.entryTitle}>
                 {t(`${copy}.title`)} · {exp.company}
               </Text>
-              <Text style={styles.entryPeriod}>{exp.period}</Text>
+              <Text style={styles.entryPeriod}>
+                {formatPeriod(exp.period, locale, t("experience.present"))}
+              </Text>
             </View>
-            <Text style={styles.entryMeta}>{exp.location}</Text>
+            <Text style={styles.entryMeta}>
+              {formatPlace(exp.place, locale)} · {t(`experience.modes.${exp.mode}`)}
+            </Text>
             {responsibilities.map((item, idx) => (
               <View key={`${idx}-${item}`} style={styles.bulletRow}>
                 <Text style={styles.bulletMark}>•</Text>
@@ -192,7 +197,7 @@ function SkillsBlock({ t }: { t: Translator }) {
 }
 
 /** The self-taught line carries more here than the one degree under it does, so it comes first. */
-function EducationBlock({ t }: { t: Translator }) {
+function EducationBlock({ t, locale }: { t: Translator; locale: Locale }) {
   return (
     <View wrap={false}>
       <SectionTitle>{t("education.title")}</SectionTitle>
@@ -205,7 +210,11 @@ function EducationBlock({ t }: { t: Translator }) {
             <Text style={styles.entryTitle}>
               {t(`${copy}.degree`)} · {entry.institution}
             </Text>
-            {entry.period ? <Text style={styles.entryPeriod}>{entry.period}</Text> : null}
+            {entry.period ? (
+              <Text style={styles.entryPeriod}>
+                {formatPeriod(entry.period, locale, t("experience.present"))}
+              </Text>
+            ) : null}
           </View>
         );
       })}
@@ -228,9 +237,9 @@ export function createCvDocument(locale: Locale) {
         <SectionTitle>{t("cv.summary")}</SectionTitle>
         <Text style={styles.paragraph}>{t("about.content")}</Text>
 
-        <ExperienceBlock t={t} />
+        <ExperienceBlock t={t} locale={locale} />
         <SkillsBlock t={t} />
-        <EducationBlock t={t} />
+        <EducationBlock t={t} locale={locale} />
 
         <View wrap={false}>
           <SectionTitle>{t("about.languages.title")}</SectionTitle>

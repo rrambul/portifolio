@@ -1,4 +1,8 @@
 import { test, expect } from "@playwright/test";
+import en from "../src/messages/en/index.json";
+
+const form = en.contact.form;
+const SUBMIT = { name: form.submit };
 
 test.describe("Contact Form", () => {
   test.beforeEach(async ({ page }) => {
@@ -7,43 +11,44 @@ test.describe("Contact Form", () => {
   });
 
   test("shows validation errors when submitting empty form", async ({ page }) => {
-    await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(page.getByText("Name is required")).toBeVisible();
-    await expect(page.getByText("Email is required")).toBeVisible();
-    await expect(page.getByText("Message is required")).toBeVisible();
+    await page.getByRole("button", SUBMIT).click();
+    await expect(page.getByText(form.error.nameRequired)).toBeVisible();
+    await expect(page.getByText(form.error.emailRequired)).toBeVisible();
+    await expect(page.getByText(form.error.messageRequired)).toBeVisible();
   });
 
   test("shows email validation error for invalid email", async ({ page }) => {
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
     await page.locator("#contact").getByLabel("Email").fill("not-an-email");
     await page.locator("#contact").getByLabel("Message").fill("This is a valid test message");
-    await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(page.getByText("Please enter a valid email")).toBeVisible();
+    await page.getByRole("button", SUBMIT).click();
+    await expect(page.getByText(form.error.emailInvalid)).toBeVisible();
   });
 
   test("shows error for short message", async ({ page }) => {
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
     await page.locator("#contact").getByLabel("Email").fill("john@example.com");
     await page.locator("#contact").getByLabel("Message").fill("short");
-    await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(page.getByText("Message is too short")).toBeVisible();
+    await page.getByRole("button", SUBMIT).click();
+    await expect(page.getByText(form.error.messageShort.replace("{min}", "10"))).toBeVisible();
   });
 
   test("clears field error after correcting input", async ({ page }) => {
     // Submit empty to trigger errors
-    await page.getByRole("button", { name: "Send Message" }).click();
-    await expect(page.getByText("Name is required")).toBeVisible();
+    await page.getByRole("button", SUBMIT).click();
+    await expect(page.getByText(form.error.nameRequired)).toBeVisible();
 
     // Fill name to clear error
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
-    await expect(page.getByText("Name is required")).not.toBeVisible();
+    await expect(page.getByText(form.error.nameRequired)).not.toBeVisible();
   });
 
-  test("input fields receive green border on valid input after blur", async ({ page }) => {
+  test("a valid field keeps the neutral border after blur", async ({ page }) => {
     const nameInput = page.locator("#contact").getByLabel("Name");
     await nameInput.fill("John Doe");
     await nameInput.blur();
-    await expect(nameInput).toHaveClass(/border-green-500/);
+    await expect(nameInput).toHaveClass(/border-zinc-500/);
+    await expect(nameInput).not.toHaveAttribute("aria-invalid", "true");
   });
 
   test("input fields receive red border on invalid input after blur", async ({ page }) => {
@@ -55,7 +60,8 @@ test.describe("Contact Form", () => {
     await nameInput.fill("x");
     await nameInput.clear();
     await nameInput.blur();
-    await expect(nameInput).toHaveClass(/border-red-500/);
+    await expect(nameInput).toHaveClass(/border-red-700/);
+    await expect(nameInput).toHaveAttribute("aria-invalid", "true");
   });
 
   test("form inputs are disabled while submitting", async ({ page }) => {
@@ -68,7 +74,7 @@ test.describe("Contact Form", () => {
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
     await page.locator("#contact").getByLabel("Email").fill("john@example.com");
     await page.locator("#contact").getByLabel("Message").fill("This is a valid test message");
-    await page.getByRole("button", { name: "Send Message" }).click();
+    await page.getByRole("button", SUBMIT).click();
 
     // Inputs should be disabled during submission
     await expect(page.locator("#contact").getByLabel("Name")).toBeDisabled();
@@ -89,9 +95,12 @@ test.describe("Contact Form", () => {
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
     await page.locator("#contact").getByLabel("Email").fill("john@example.com");
     await page.locator("#contact").getByLabel("Message").fill("This is a valid test message");
-    await page.getByRole("button", { name: "Send Message" }).click();
+    await page.getByRole("button", SUBMIT).click();
 
-    await expect(page.getByText("Message Sent!")).toBeVisible();
+    await expect(page.getByRole("heading", { name: form.success })).toBeFocused();
+    // It stays until the visitor asks for a new form.
+    await page.waitForTimeout(5500);
+    await expect(page.getByText(form.success)).toBeVisible();
   });
 
   test("shows error message after failed submission", async ({ page }) => {
@@ -107,8 +116,16 @@ test.describe("Contact Form", () => {
     await page.locator("#contact").getByLabel("Name").fill("John Doe");
     await page.locator("#contact").getByLabel("Email").fill("john@example.com");
     await page.locator("#contact").getByLabel("Message").fill("This is a valid test message");
-    await page.getByRole("button", { name: "Send Message" }).click();
+    await page.getByRole("button", SUBMIT).click();
 
-    await expect(page.getByText("Oops!")).toBeVisible();
+    // Scoped: Next's route announcer is also a role="alert" region.
+    const alert = page.locator("#contact").getByRole("alert");
+    await expect(alert).toContainText(form.errorTitle);
+    // The form and everything typed into it are still there to retry.
+    await expect(page.locator("#contact").getByLabel("Name")).toHaveValue("John Doe");
+    await expect(alert.getByRole("link")).toHaveAttribute(
+      "href",
+      /^mailto:/
+    );
   });
 });

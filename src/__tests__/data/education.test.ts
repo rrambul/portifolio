@@ -22,6 +22,6 @@ describe("education", () => {
     const mba = education.find((e) => e.id === "fullCycleMba");
     expect(mba?.institution).toBe("Full Cycle");
     expect(mba?.status).toBe("in-progress");
-    expect(mba?.period).toBe("Sep 2026 - May 2028");
+    expect(mba?.period).toEqual({ start: "2026-09", end: "2028-05" });
   });
 });

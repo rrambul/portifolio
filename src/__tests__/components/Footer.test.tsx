@@ -32,6 +32,7 @@ vi.mock("next-intl", () => ({
 }));
 
 import { Footer } from "@/components/ui/Footer";
+import { navItems } from "@/lib/nav";
 
 /** Put a homepage section in the document so anchors resolve to a scroll. */
 function mountSection(id: string) {
@@ -85,40 +86,57 @@ describe("Footer", () => {
     expect(email).not.toHaveAttribute("rel");
   });
 
-  it("scrolls to the about section when the wordmark is clicked on the homepage", () => {
-    mountSection("about");
+  it("sends the wordmark to the top of the homepage, like the nav brand", () => {
     render(<Footer />);
     fireEvent.click(screen.getByText("renanrambul.dev"));
-    expect(scrollToSection).toHaveBeenCalledWith("about");
-    expect(push).not.toHaveBeenCalled();
+    expect(push).toHaveBeenCalledWith("/en");
   });
 
-  it("renders navigation buttons", () => {
+  it("lists the same items as the nav bar, under the nav's labels", () => {
     render(<Footer />);
-    expect(screen.getByText("aboutLink")).toBeInTheDocument();
-    expect(screen.getByText("experienceLink")).toBeInTheDocument();
-    expect(screen.getByText("projectsLink")).toBeInTheDocument();
+    for (const item of navItems) {
+      expect(screen.getByRole("button", { name: item.id })).toBeInTheDocument();
+    }
   });
 
   it("scrolls to the matching section when a quick link is clicked on the homepage", () => {
-    for (const id of ["about", "experience", "projects"]) mountSection(id);
+    for (const id of ["about", "experience", "projects", "contact"]) mountSection(id);
     render(<Footer />);
-    fireEvent.click(screen.getByText("aboutLink"));
-    expect(scrollToSection).toHaveBeenCalledWith("about");
-    fireEvent.click(screen.getByText("experienceLink"));
-    expect(scrollToSection).toHaveBeenCalledWith("experience");
-    fireEvent.click(screen.getByText("projectsLink"));
-    expect(scrollToSection).toHaveBeenCalledWith("projects");
+    for (const id of ["about", "experience", "projects", "contact"]) {
+      fireEvent.click(screen.getByRole("button", { name: id }));
+      expect(scrollToSection).toHaveBeenCalledWith(id);
+    }
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("routes to the homepage anchor from a page without sections", () => {
+  it("routes to the homepage anchor from a page without sections, and to /learning", () => {
     // The /learning page renders the footer but none of the homepage sections,
     // so a quick link has nothing to scroll to and must navigate instead.
     render(<Footer />);
-    fireEvent.click(screen.getByText("projectsLink"));
+    fireEvent.click(screen.getByRole("button", { name: "projects" }));
     expect(push).toHaveBeenCalledWith("/en#projects");
+    fireEvent.click(screen.getByRole("button", { name: "learning" }));
+    expect(push).toHaveBeenCalledWith("/en/learning");
     expect(scrollToSection).not.toHaveBeenCalled();
+  });
+
+  it("links the commit a deployed build was made from", async () => {
+    vi.stubEnv("NEXT_PUBLIC_COMMIT_SHA", "abc1234");
+    vi.resetModules();
+    const { Footer: BuiltFooter } = await import("@/components/ui/Footer");
+    render(<BuiltFooter />);
+    const link = screen.getByRole("link", { name: /build/ });
+    expect(link).toHaveAttribute(
+      "href",
+      "https://github.com/rrambul/portifolio/commit/abc1234"
+    );
+    vi.unstubAllEnvs();
+  });
+
+  it("prints no build line when the build has no commit", () => {
+    render(<Footer />);
+    expect(screen.queryByText(/build/)).not.toBeInTheDocument();
+    expect(screen.queryByText("v4.2.0")).not.toBeInTheDocument();
   });
 
   it("renders copyright with current year", () => {

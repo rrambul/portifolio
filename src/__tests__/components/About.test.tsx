@@ -19,14 +19,15 @@ describe("About", () => {
     expect(section).toBeInTheDocument();
   });
 
-  it("renders the title", () => {
+  it("renders the headline, not the bare section name", () => {
     render(<About />);
-    expect(screen.getByText("title")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "headline" })).toBeInTheDocument();
   });
 
-  it("renders the content paragraph", () => {
+  it("renders the short lead, leaving the long summary to the CV", () => {
     render(<About />);
-    expect(screen.getByText("content")).toBeInTheDocument();
+    expect(screen.getByText("lead")).toBeInTheDocument();
+    expect(screen.queryByText("content")).not.toBeInTheDocument();
   });
 
   it("renders three info cards", () => {

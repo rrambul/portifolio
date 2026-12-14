@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import en from "../src/messages/en/index.json";
 
 test.describe("Homepage Sections", () => {
   test.beforeEach(async ({ page }) => {
@@ -34,7 +35,7 @@ test.describe("Homepage Sections", () => {
 
   test("renders About section with cards", async ({ page }) => {
     await page.locator("#about").scrollIntoViewIfNeeded();
-    await expect(page.getByText("About Me")).toBeVisible();
+    await expect(page.getByText(en.about.headline)).toBeVisible();
     await expect(page.getByText("Personal").first()).toBeVisible();
     await expect(page.getByText("Technical").first()).toBeVisible();
     await expect(page.getByText("Languages").first()).toBeVisible();
@@ -42,7 +43,7 @@ test.describe("Homepage Sections", () => {
 
   test("renders Experience section", async ({ page }) => {
     await page.locator("#experience").scrollIntoViewIfNeeded();
-    await expect(page.getByText("Professional Experience")).toBeVisible();
+    await expect(page.getByText(en.experience.headline)).toBeVisible();
   });
 
   test("renders Education section with the MBA in progress", async ({ page }) => {
@@ -67,7 +68,7 @@ test.describe("Homepage Sections", () => {
     await expect(contact.getByLabel("Name")).toBeVisible();
     await expect(contact.getByLabel("Email")).toBeVisible();
     await expect(contact.getByLabel("Message")).toBeVisible();
-    await expect(contact.getByRole("button", { name: "Send Message" })).toBeVisible();
+    await expect(contact.getByRole("button", { name: en.contact.form.submit })).toBeVisible();
   });
 
   test("renders Footer with navigation links", async ({ page }) => {

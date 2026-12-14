@@ -3,12 +3,14 @@
 import { ReactNode } from "react";
 import { m } from "framer-motion";
 import { fadeInUp } from "@/lib/animations";
+import { measure } from "@/lib/ui";
 
 interface SectionHeadingProps {
   /** Mono path-style label, rendered as "// {label}" — the section's namespace. */
   label: string;
   title: string;
-  subtitle?: string;
+  /** A node rather than a string so it can carry a link (the contact email). */
+  subtitle?: ReactNode;
   /** Optional right-aligned mono meta, e.g. a count or filename. */
   meta?: ReactNode;
   /**
@@ -21,6 +23,11 @@ interface SectionHeadingProps {
 /**
  * Shared section header in the site's "spec" language: a mono `// label`
  * eyebrow, a display title and an optional subtitle.
+ *
+ * The title is not the section's name: the eyebrow already says that, so a
+ * title that repeated it ("// about" over "About Me") spent the biggest type in
+ * the section on a label. Homepage sections pass a `headline` that says
+ * something instead; `title` stays the plain name for the CV and the footer.
  *
  * There is deliberately no rule under this. Seven identical hairlines at seven
  * identical positions was the page's strongest "template" tell; the eyebrow and
@@ -47,11 +54,11 @@ export function SectionHeading({
           </span>
         ) : null}
       </div>
-      <Heading className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">
+      <Heading className="mt-3 text-3xl font-bold tracking-[-0.03em] text-balance md:text-4xl">
         {title}
       </Heading>
       {subtitle ? (
-        <p className="mt-3 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+        <p className={`mt-3 text-base text-zinc-600 dark:text-zinc-400 ${measure}`}>
           {subtitle}
         </p>
       ) : null}

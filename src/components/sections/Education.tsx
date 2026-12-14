@@ -1,15 +1,19 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { m } from "framer-motion";
 import { education as educationData } from "@/data/education";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { LiveStatus } from "@/components/ui/Status";
+import { formatPeriod } from "@/lib/period";
+import { measure } from "@/lib/ui";
 
 export function Education() {
   const t = useTranslations("education");
+  const tExperience = useTranslations("experience");
+  const locale = useLocale();
 
   return (
     /* `tight` on purpose: this belongs to the Experience/Skills movement, not
@@ -26,7 +30,7 @@ export function Education() {
             institution and no date, so it is a statement, not a list item. */}
         <SectionHeading
           label="education"
-          title={t("title")}
+          title={t("headline")}
           subtitle={t("subtitle")}
         />
 
@@ -39,7 +43,7 @@ export function Education() {
                 </h3>
                 {entry.period && (
                   <span className="font-accent-mono text-xs text-zinc-500 dark:text-zinc-400">
-                    {entry.period}
+                    {formatPeriod(entry.period, locale, tExperience("present"))}
                   </span>
                 )}
               </div>
@@ -52,7 +56,7 @@ export function Education() {
                 <LiveStatus className="mt-2">{t("inProgress")}</LiveStatus>
               )}
 
-              <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+              <p className={`mt-3 text-zinc-600 dark:text-zinc-400 ${measure}`}>
                 {t(`entries.${entry.id}.note`)}
               </p>
             </m.li>

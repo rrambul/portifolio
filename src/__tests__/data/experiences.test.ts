@@ -10,8 +10,10 @@ describe("experiences", () => {
     for (const exp of experiences) {
       expect(exp.id).toBeTruthy();
       expect(exp.company).toBeTruthy();
-      expect(exp.period).toBeTruthy();
-      expect(exp.location).toBeTruthy();
+      expect(exp.period.start).toMatch(/^\d{4}-\d{2}$/);
+      expect(exp.place.region).toBeTruthy();
+      expect(exp.place.country).toMatch(/^[A-Z]{2}$/);
+      expect(["remote", "onsite", "hybrid"]).toContain(exp.mode);
     }
   });
 
@@ -24,6 +26,10 @@ describe("experiences", () => {
     const current = experiences.filter((e) => e.current);
     expect(current).toHaveLength(1);
     expect(current[0]).toBe(experiences[0]);
-    expect(current[0]?.period).toContain("Present");
+    // No end month is what "Present" means.
+    expect(current[0]?.period.end).toBeUndefined();
+    for (const past of experiences.filter((e) => !e.current)) {
+      expect(past.period.end).toMatch(/^\d{4}-\d{2}$/);
+    }
   });
 });

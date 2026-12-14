@@ -28,6 +28,7 @@ vi.mock("@/data/learning", () => ({
 import { LearningLog } from "@/components/sections/LearningLog";
 import { getInProgress, getLearningByMonth, getUndated } from "@/data/learning";
 import { education } from "@/data/education";
+import { formatPeriod } from "@/lib/period";
 
 const mockMonths = vi.mocked(getLearningByMonth);
 const mockReading = vi.mocked(getInProgress);
@@ -50,7 +51,9 @@ describe("LearningLog education block", () => {
       ).toBeInTheDocument();
       expect(screen.getByText(entry.institution)).toBeInTheDocument();
       if (entry.period) {
-        expect(screen.getByText(entry.period)).toBeInTheDocument();
+        expect(
+          screen.getByText(formatPeriod(entry.period, "en", "present"))
+        ).toBeInTheDocument();
       }
     }
   });
@@ -106,7 +109,28 @@ describe("LearningLog", () => {
     expect(screen.getByText("types.article")).toBeInTheDocument();
     // Localized month heading (en locale via the mock -> "June 2026").
     expect(screen.getByText(/June 2026/)).toBeInTheDocument();
-    expect(screen.getByText("2026-06-20")).toBeInTheDocument();
+    // Under the month heading a row only needs its day; the full date stays
+    // machine-readable.
+    const day = screen.getByText("20");
+    expect(day.tagName).toBe("TIME");
+    expect(day).toHaveAttribute("dateTime", "2026-06-20");
+  });
+
+  it("lists the undated group after the newest month", () => {
+    mockUndated.mockReturnValue([{ title: "Shelved", type: "book" }]);
+    mockMonths.mockReturnValue([
+      {
+        key: "2026-06",
+        entries: [
+          { title: "Dated", url: "https://x.test", date: "2026-06-20", type: "article" },
+        ],
+      },
+    ]);
+    render(<LearningLog />);
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings.findIndex((t) => /June 2026/.test(t ?? ""))).toBeLessThan(
+      headings.findIndex((t) => /undated/.test(t ?? ""))
+    );
   });
 
   it("renders the currently-reading group", () => {

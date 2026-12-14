@@ -43,8 +43,10 @@ export function LanguageSwitcher() {
     "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200";
 
   return (
+    // Toggle buttons rather than a radiogroup: a radiogroup promises arrow-key
+    // movement and a roving tabindex, and two buttons need neither.
     <div
-      role="radiogroup"
+      role="group"
       aria-label={t("label")}
       className="inline-flex h-9 items-center overflow-hidden rounded-md border border-zinc-200 font-accent-mono text-xs dark:border-white/10"
     >
@@ -55,9 +57,9 @@ export function LanguageSwitcher() {
           )}
           <button
             onClick={() => switchLocale(option)}
-            role="radio"
-            aria-checked={locale === option}
+            aria-pressed={locale === option}
             aria-label={OPTIONS[option].name}
+            lang={option}
             disabled={isPending}
             className={`${base} ${locale === option ? active : inactive}`}
           >

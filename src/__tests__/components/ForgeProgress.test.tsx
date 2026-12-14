@@ -15,7 +15,7 @@ vi.mock("next-intl", () => {
     rich: (_key: string, values: Record<string, unknown>) =>
       (values.date as (chunks: unknown) => unknown)(values.when),
   });
-  return { useTranslations: () => t };
+  return { useTranslations: () => t, useLocale: () => "en" };
 });
 
 vi.mock("framer-motion");
@@ -62,6 +62,10 @@ describe("ForgeProgress", () => {
     expect(screen.getByText(/Requirements/)).toBeInTheDocument();
     expect(screen.getByText("3/4")).toBeInTheDocument();
     expect(screen.queryByText(/Estimation/)).not.toBeInTheDocument();
+
+    // Mindforge names are English in every locale, and say so.
+    expect(screen.getByText("System design")).toHaveAttribute("lang", "en");
+    expect(screen.getByText("Requirements")).toHaveAttribute("lang", "en");
   });
 
   it("says so when every planned module is finished", () => {
@@ -99,6 +103,7 @@ describe("ForgeProgress", () => {
     const time = container.querySelector("time");
 
     expect(time).toHaveAttribute("dateTime", "2026-09-12");
-    expect(time).toHaveTextContent("2026-09-12");
+    // Readable in the visitor's language, exact in the attribute.
+    expect(time).toHaveTextContent("September 12, 2026");
   });
 });

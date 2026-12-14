@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { sectionSpacing, sectionWidth } from "@/lib/ui";
+import { columnFrame, sectionSpacing, sectionWidth } from "@/lib/ui";
 
 interface SectionProps {
   /** Anchor id, used by the nav and by `scroll-margin-top` in globals.css. */
@@ -30,11 +30,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section id={id} className={sectionSpacing[spacing]}>
-      <div
-        className={`mx-auto w-full px-4 sm:px-6 ${sectionWidth[width]} ${
-          className ?? ""
-        }`}
-      >
+      <div className={`${columnFrame} ${sectionWidth[width]} ${className ?? ""}`}>
         {children}
       </div>
     </section>

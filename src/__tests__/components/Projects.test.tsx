@@ -18,7 +18,7 @@ describe("Projects", () => {
 
   it("renders the title and subtitle", () => {
     render(<Projects />);
-    expect(screen.getByText("title")).toBeInTheDocument();
+    expect(screen.getByText("headline")).toBeInTheDocument();
     expect(screen.getByText("subtitle")).toBeInTheDocument();
   });
 

@@ -1,36 +1,48 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 
-// Mock next-intl
-vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => {
-    const messages: Record<string, string> = {
-      name: "Name",
-      email: "Email",
-      message: "Message",
-      "placeholder.name": "John Doe",
-      "placeholder.email": "john@example.com",
-      "placeholder.message": "Your message...",
-      submit: "Send Message",
-      sending: "Sending...",
-      success: "Message Sent!",
-      successMessage: "Thank you!",
-      errorTitle: "Oops!",
-      errorMessage: "Something went wrong",
-      "error.nameRequired": "Name is required",
-      "error.emailRequired": "Email is required",
-      "error.emailInvalid": "Please enter a valid email",
-      "error.messageRequired": "Message is required",
-      "error.messageShort": "Message is too short",
-    };
-    return messages[key] ?? key;
-  },
-}));
+// Mock next-intl. `rich` renders the copy followed by the `link` chunk, so the
+// mailto fallback in the error notice is checkable.
+vi.mock("next-intl", () => {
+  const messages: Record<string, string> = {
+    name: "Name",
+    email: "Email",
+    message: "Message",
+    submit: "Send message",
+    sending: "Sending...",
+    success: "Message sent",
+    successMessage: "Thank you!",
+    sendAnother: "Send another message",
+    errorTitle: "Your message did not send.",
+    errorMessage: "Still in the form.",
+    "error.nameRequired": "Name is required",
+    "error.emailRequired": "Email is required",
+    "error.emailInvalid": "Please enter a valid email",
+    "error.messageRequired": "Message is required",
+    "error.messageShort": "At least {min} characters",
+  };
+  const t = Object.assign(
+    (key: string, values?: { min?: number }) =>
+      (messages[key] ?? key).replace("{min}", String(values?.min ?? "{min}")),
+    {
+      rich: (
+        key: string,
+        values: { email: string; link: (chunks: React.ReactNode) => React.ReactNode }
+      ) => (
+        <>
+          {messages[key] ?? key} {values.link(values.email)}
+        </>
+      ),
+    }
+  );
+  return { useTranslations: () => t };
+});
 
 // Mock framer-motion
 vi.mock("framer-motion");
 
 import { AnimatedContactForm } from "@/components/ui/AnimatedContactForm";
+import { siteConfig } from "@/config/site";
 
 function changeInput(element: HTMLElement, value: string) {
   fireEvent.change(element, { target: { value } });
@@ -50,7 +62,7 @@ describe("AnimatedContactForm", () => {
 
   it("renders submit button", () => {
     render(<AnimatedContactForm />);
-    expect(screen.getByText("Send Message")).toBeInTheDocument();
+    expect(screen.getByText("Send message")).toBeInTheDocument();
   });
 
   it("shows name validation error on blur when empty", () => {
@@ -84,7 +96,7 @@ describe("AnimatedContactForm", () => {
     fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
 
     await waitFor(() => {
-      expect(screen.getByText("Message is too short")).toBeInTheDocument();
+      expect(screen.getByText("At least 10 characters")).toBeInTheDocument();
     });
   });
 
@@ -110,7 +122,7 @@ describe("AnimatedContactForm", () => {
 
   it("validates all fields on submit", () => {
     render(<AnimatedContactForm />);
-    const submitButton = screen.getByText("Send Message");
+    const submitButton = screen.getByRole("button", { name: "Send message" });
     fireEvent.click(submitButton);
 
     expect(screen.getByText("Name is required")).toBeInTheDocument();
@@ -133,7 +145,7 @@ describe("AnimatedContactForm", () => {
     fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
 
     await waitFor(() => {
-      expect(screen.getByText("Message Sent!")).toBeInTheDocument();
+      expect(screen.getByText("Message sent")).toBeInTheDocument();
     });
 
     expect(global.fetch).toHaveBeenCalledWith("/api/contact", {
@@ -148,10 +160,11 @@ describe("AnimatedContactForm", () => {
     });
   });
 
-  it("shows error on failed submission", async () => {
+  it("shows a failure inline, keeps what was typed, and offers the email", async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: false,
     });
+    vi.spyOn(console, "error").mockImplementation(() => {});
 
     render(<AnimatedContactForm />);
 
@@ -161,12 +174,41 @@ describe("AnimatedContactForm", () => {
 
     fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
 
-    await waitFor(() => {
-      expect(screen.getByText("Oops!")).toBeInTheDocument();
-    });
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Your message did not send.");
+    expect(
+      screen.getByRole("link", { name: siteConfig.links.email })
+    ).toHaveAttribute("href", `mailto:${siteConfig.links.email}`);
+
+    // Nothing was lost, and the submit button is right there to retry.
+    expect(screen.getByLabelText<HTMLInputElement>("Name").value).toBe("John Doe");
+    expect(screen.getByLabelText<HTMLTextAreaElement>("Message").value).toBe(
+      "Hello, this is a test message!"
+    );
+    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
   });
 
-  it("clears a field error and applies the valid style after correcting it", () => {
+  it("links each error to its field and marks the field invalid", () => {
+    render(<AnimatedContactForm />);
+    const nameInput = screen.getByLabelText("Name");
+    expect(nameInput).not.toHaveAttribute("aria-invalid");
+
+    fireEvent.blur(nameInput);
+    expect(nameInput).toHaveAttribute("aria-invalid", "true");
+    expect(nameInput).toHaveAttribute("aria-describedby", "name-error");
+    expect(document.getElementById("name-error")).toHaveTextContent("Name is required");
+  });
+
+  it("caps each field at the length the API accepts and hints autofill", () => {
+    render(<AnimatedContactForm />);
+    expect(screen.getByLabelText("Name")).toHaveAttribute("maxLength", "100");
+    expect(screen.getByLabelText("Email")).toHaveAttribute("maxLength", "200");
+    expect(screen.getByLabelText("Message")).toHaveAttribute("maxLength", "5000");
+    expect(screen.getByLabelText("Name")).toHaveAttribute("autoComplete", "name");
+    expect(screen.getByLabelText("Email")).toHaveAttribute("autoComplete", "email");
+  });
+
+  it("clears a field error after correcting it, with no separate valid style", () => {
     render(<AnimatedContactForm />);
     const nameInput = screen.getByLabelText("Name");
 
@@ -174,13 +216,14 @@ describe("AnimatedContactForm", () => {
     fireEvent.focus(nameInput);
     fireEvent.blur(nameInput);
     expect(screen.getByText("Name is required")).toBeInTheDocument();
-    expect(nameInput.className).toContain("border-red-500");
+    expect(nameInput.className).toContain("border-red-700");
 
-    // Typing re-validates on change (field is touched), clears the error, and
-    // flips to the green valid style.
+    // Typing re-validates on change (field is touched) and clears the error;
+    // a valid field looks like an untouched one.
     changeInput(nameInput, "John");
     expect(screen.queryByText("Name is required")).not.toBeInTheDocument();
-    expect(nameInput.className).toContain("border-green-500");
+    expect(nameInput.className).toContain("border-zinc-500");
+    expect(nameInput.className).not.toContain("green");
   });
 
   it("validates the email field on blur: empty, invalid, then valid", () => {
@@ -209,11 +252,12 @@ describe("AnimatedContactForm", () => {
     fireEvent.blur(message);
     expect(screen.getByText("Message is required")).toBeInTheDocument();
 
+    // The error states the rule, not just that it was broken.
     changeInput(message, "short");
-    expect(screen.getByText("Message is too short")).toBeInTheDocument();
+    expect(screen.getByText("At least 10 characters")).toBeInTheDocument();
 
     changeInput(message, "This is a sufficiently long message");
-    expect(screen.queryByText("Message is too short")).not.toBeInTheDocument();
+    expect(screen.queryByText("At least 10 characters")).not.toBeInTheDocument();
   });
 });
 
@@ -242,7 +286,7 @@ describe("AnimatedContactForm submission lifecycle", () => {
     );
   }
 
-  it("auto-resets to a cleared form 5s after a successful submission", async () => {
+  it("keeps the success notice up, focused, until the visitor asks for a new form", async () => {
     vi.useFakeTimers();
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
@@ -257,30 +301,27 @@ describe("AnimatedContactForm submission lifecycle", () => {
     });
     await flushMicrotasks();
 
-    expect(screen.getByText("Message Sent!")).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: "Message sent" });
+    expect(screen.getByRole("status")).toContainElement(heading);
+    expect(heading).toHaveFocus();
     expect(screen.queryByLabelText("Name")).not.toBeInTheDocument();
-
     await act(async () => {
-      vi.advanceTimersByTime(5000);
+      vi.advanceTimersByTime(60_000);
     });
+    expect(screen.getByText("Message sent")).toBeInTheDocument();
 
-    // The form is back, and every field has been cleared.
-    const nameInput = screen.getByLabelText<HTMLInputElement>("Name");
-    const emailInput = screen.getByLabelText<HTMLInputElement>("Email");
-    const messageInput = screen.getByLabelText<HTMLTextAreaElement>("Message");
-    expect(nameInput).toBeInTheDocument();
-    expect(nameInput.value).toBe("");
-    expect(emailInput.value).toBe("");
-    expect(messageInput.value).toBe("");
-    expect(screen.queryByText("Message Sent!")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Send another message" }));
+    expect(screen.getByLabelText<HTMLInputElement>("Name").value).toBe("");
+    expect(screen.getByLabelText<HTMLInputElement>("Email").value).toBe("");
+    expect(screen.getByLabelText<HTMLTextAreaElement>("Message").value).toBe("");
   });
 
-  it("auto-resets to the form 5s after a failed submission", async () => {
-    vi.useFakeTimers();
-    global.fetch = vi.fn().mockRejectedValue(new Error("network down"));
-    const consoleError = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+  it("keeps a failure notice up until the retry succeeds", async () => {
+    global.fetch = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("network down"))
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ success: true }) });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
     render(<AnimatedContactForm />);
     fillValidFields();
@@ -288,42 +329,14 @@ describe("AnimatedContactForm submission lifecycle", () => {
     await act(async () => {
       fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
     });
-    await flushMicrotasks();
-
-    expect(screen.getByText("Oops!")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Name")).not.toBeInTheDocument();
-
-    await act(async () => {
-      vi.advanceTimersByTime(5000);
-    });
-
-    expect(screen.getByLabelText("Name")).toBeInTheDocument();
-    expect(screen.queryByText("Oops!")).not.toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(consoleError).toHaveBeenCalled();
-  });
-
-  it("drops the pending notice timer when unmounted before it fires", async () => {
-    vi.useFakeTimers();
-    global.fetch = vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ success: true }),
-    });
-
-    const { unmount } = render(<AnimatedContactForm />);
-    fillValidFields();
 
     await act(async () => {
-      fireEvent.submit(screen.getByLabelText("Name").closest("form")!);
+      fireEvent.click(screen.getByRole("button", { name: "Send message" }));
     });
-    await flushMicrotasks();
-
-    expect(screen.getByText("Message Sent!")).toBeInTheDocument();
-    expect(vi.getTimerCount()).toBe(1);
-
-    // Leaving the page mid-notice must not leave a timer waiting to update a
-    // component that no longer exists.
-    unmount();
-    expect(vi.getTimerCount()).toBe(0);
+    expect(await screen.findByText("Message sent")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("shows the sending label and disables inputs while the request is pending", async () => {

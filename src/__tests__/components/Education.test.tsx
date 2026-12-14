@@ -3,12 +3,14 @@ import { render, screen } from "@testing-library/react";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
+  useLocale: () => "en",
 }));
 
 vi.mock("framer-motion");
 
 import { Education } from "@/components/sections/Education";
 import { education } from "@/data/education";
+import { formatPeriod } from "@/lib/period";
 
 describe("Education", () => {
   it("renders the section with id 'education'", () => {
@@ -16,9 +18,9 @@ describe("Education", () => {
     expect(container.querySelector("#education")).toBeInTheDocument();
   });
 
-  it("renders the title and the self-taught subtitle", () => {
+  it("renders the headline and the self-taught subtitle", () => {
     render(<Education />);
-    expect(screen.getByText("title")).toBeInTheDocument();
+    expect(screen.getByText("headline")).toBeInTheDocument();
     expect(screen.getByText("subtitle")).toBeInTheDocument();
   });
 
@@ -40,7 +42,9 @@ describe("Education", () => {
     const current = education.filter((e) => e.status === "in-progress");
     expect(current.length).toBeGreaterThan(0);
     for (const entry of current) {
-      expect(screen.getByText(entry.period as string)).toBeInTheDocument();
+      expect(
+        screen.getByText(formatPeriod(entry.period!, "en", "present"))
+      ).toBeInTheDocument();
     }
     expect(screen.getAllByText("inProgress")).toHaveLength(current.length);
   });

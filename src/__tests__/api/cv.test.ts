@@ -117,8 +117,9 @@ describe("createCvDocument structure", () => {
     experiences.push({
       id: "notTranslated",
       company: "Ghost Co",
-      period: "Jan 2030 - Present",
-      location: "Nowhere · Remote",
+      period: { start: "2030-01" },
+      place: { region: "Nowhere", country: "US" },
+      mode: "remote",
     });
     try {
       const text = collectText(createCvDocument("en")).join("\n");
@@ -136,5 +137,14 @@ describe("createCvDocument structure", () => {
     // so they prove the pt message tree was the one rendered.
     expect(text).toContain("Resumo");
     expect(text).not.toContain("Summary");
+  });
+
+  it("prints dates, places and work modes in Portuguese for the pt locale", () => {
+    const text = collectText(createCvDocument("pt")).join("\n");
+    expect(text).toContain("jan 2025 - Atual");
+    expect(text).toContain("Brasil");
+    expect(text).toContain("Remoto");
+    expect(text).not.toContain("Present");
+    expect(text).not.toContain("On-site");
   });
 });

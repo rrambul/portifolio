@@ -38,10 +38,4 @@ export const projects: ProjectData[] = [
     stars: 739,
     isContribution: true,
   },
-  {
-    id: "portfolio",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "i18n"],
-    githubUrl: "https://github.com/rrambul/portifolio",
-    demoUrl: "https://renanrambul.dev",
-  },
 ];

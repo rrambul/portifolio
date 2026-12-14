@@ -27,7 +27,7 @@ test.describe("Internationalization", () => {
     await expect(page.getByText("Get in touch").first()).toBeVisible();
 
     // Click PT button in the language switcher
-    const ptButton = page.getByRole("radio", { name: "Português" });
+    const ptButton = page.getByRole("button", { name: "Português" });
     await ptButton.click();
 
     // Should navigate to PT locale
@@ -39,7 +39,7 @@ test.describe("Internationalization", () => {
     await page.goto("/pt");
     await expect(page.getByText("Entre em contato").first()).toBeVisible();
 
-    const enButton = page.getByRole("radio", { name: "English" });
+    const enButton = page.getByRole("button", { name: "English" });
     await enButton.click();
 
     await expect(page).toHaveURL(/\/en/);

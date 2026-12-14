@@ -84,10 +84,12 @@ describe("Hero", () => {
     ).not.toThrow();
   });
 
-  it("scrolls to the about section from the scroll cue", () => {
+  it("sends 'full log' to the Experience changelog, named by its visible text", () => {
     render(<Hero />);
-    fireEvent.click(screen.getByLabelText("scrollDown"));
-    expect(mockScrollToSection).toHaveBeenCalledWith("about");
+    const fullLog = screen.getByRole("button", { name: "fullLog" });
+    expect(fullLog).not.toHaveAttribute("aria-label");
+    fireEvent.click(fullLog);
+    expect(mockScrollToSection).toHaveBeenCalledWith("experience");
   });
 
   it("renders the release status and changelog notes", () => {
@@ -105,5 +107,6 @@ describe("Hero", () => {
     expect(link).toHaveAttribute("href", "/api/cv?locale=en");
     // Same-tab download: must not be a new-tab link.
     expect(link).not.toHaveAttribute("target");
+    expect(link).toHaveAttribute("download");
   });
 });

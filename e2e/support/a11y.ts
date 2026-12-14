@@ -7,7 +7,7 @@ export type Theme = "light" | "dark";
 
 /** The theme switcher's aria-label in either locale. */
 const THEME_LABEL = new RegExp(
-  [en.theme.light, en.theme.dark, pt.theme.light, pt.theme.dark]
+  [en.theme.switchToLight, en.theme.switchToDark, pt.theme.switchToLight, pt.theme.switchToDark]
     .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("|"),
   "i"

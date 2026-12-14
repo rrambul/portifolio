@@ -6,12 +6,15 @@ import { FiExternalLink, FiGithub, FiStar, FiGitPullRequest } from "react-icons/
 import { projects } from "@/data/projects";
 import { staggerContainer, fadeInUp } from "@/lib/animations";
 import { hostOf, repoHandle } from "@/lib/url";
+import { externalLinkProps } from "@/lib/social";
+import { focusRing, measure } from "@/lib/ui";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { LiveStatus } from "@/components/ui/Status";
+import { InlineList } from "@/components/ui/InlineList";
 
-const LINK =
-  "inline-flex items-center gap-1.5 text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300";
+/** `py-1` takes the 12px mono links from a 16px to a 24px tap target. */
+const LINK = `inline-flex items-center gap-1.5 rounded-sm py-1 text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 ${focusRing}`;
 
 export function Projects() {
   const t = useTranslations("projects");
@@ -27,7 +30,7 @@ export function Projects() {
       >
         <SectionHeading
           label="projects"
-          title={t("title")}
+          title={t("headline")}
           subtitle={t("subtitle")}
           meta={t("count", { count: projects.length })}
         />
@@ -44,6 +47,9 @@ export function Projects() {
               : project.demoUrl
                 ? hostOf(project.demoUrl)
                 : null;
+            // The title links to where the project lives: the running app
+            // when there is one, otherwise the source.
+            const primaryUrl = project.demoUrl ?? project.githubUrl;
             return (
               <m.article
                 key={project.id}
@@ -51,7 +57,19 @@ export function Projects() {
                 className="py-8 first:pt-0 last:pb-0"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-lg font-bold">{t(`${project.id}.title`)}</h3>
+                  <h3 className="text-lg font-bold">
+                    {primaryUrl ? (
+                      <a
+                        href={primaryUrl}
+                        {...externalLinkProps(primaryUrl)}
+                        className={`rounded-sm underline decoration-zinc-300 decoration-1 underline-offset-4 transition-colors hover:text-emerald-700 hover:decoration-emerald-600/50 dark:decoration-zinc-700 dark:hover:text-emerald-400 dark:hover:decoration-emerald-400/50 ${focusRing}`}
+                      >
+                        {t(`${project.id}.title`)}
+                      </a>
+                    ) : (
+                      t(`${project.id}.title`)
+                    )}
+                  </h3>
                   {handle ? (
                     <span className="font-accent-mono text-xs text-zinc-500 dark:text-zinc-400">
                       {handle}
@@ -59,7 +77,7 @@ export function Projects() {
                   ) : null}
                 </div>
 
-                <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+                <p className={`mt-2 text-zinc-600 dark:text-zinc-400 ${measure}`}>
                   {t(`${project.id}.description`)}
                 </p>
 
@@ -81,27 +99,24 @@ export function Projects() {
                     </span>
                   ) : null}
                   {project.demoUrl && (
-                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-                      <FiExternalLink className="h-3.5 w-3.5" />
+                    <a href={project.demoUrl} {...externalLinkProps(project.demoUrl)} className={LINK}>
+                      <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("liveDemo")}
                     </a>
                   )}
                   {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-                      <FiGithub className="h-3.5 w-3.5" />
+                    <a href={project.githubUrl} {...externalLinkProps(project.githubUrl)} className={LINK}>
+                      <FiGithub className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("sourceCode")}
                     </a>
                   )}
                 </div>
 
                 {/* Dependencies (tech stack) */}
-                <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="font-accent-mono text-xs text-zinc-500 dark:text-zinc-400">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <InlineList
+                  items={project.tags}
+                  className="mt-3 font-accent-mono text-xs text-zinc-500 dark:text-zinc-400"
+                />
               </m.article>
             );
           })}

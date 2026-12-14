@@ -24,10 +24,12 @@ describe("SkillsBento", () => {
     }
   });
 
-  it("renders every category's skills as a joined text line", () => {
+  it("renders every category's skills as one dot-separated line, each name kept whole", () => {
     render(<SkillsBento />);
     for (const category of skillCategories) {
-      expect(screen.getByText(category.skills.join(" · "))).toBeInTheDocument();
+      const line = screen.getByText(category.skills[0]!).parentElement!;
+      expect(line).toHaveTextContent(category.skills.join(" · "));
+      expect(screen.getByText(category.skills[0]!)).toHaveClass("whitespace-nowrap");
     }
   });
 
@@ -36,12 +38,16 @@ describe("SkillsBento", () => {
     for (const [value, key] of [
       ["300+", "prs"],
       ["274", "trunk"],
-      ["739", "stars"],
     ]) {
       expect(screen.getByText(value!)).toBeInTheDocument();
       expect(screen.getByText(`stats.${key}`)).toBeInTheDocument();
     }
     expect(screen.getByText("community.title")).toBeInTheDocument();
     expect(screen.getByText("community.text")).toBeInTheDocument();
+  });
+
+  it("leaves out the borrowed star count", () => {
+    render(<SkillsBento />);
+    expect(screen.queryByText("stats.stars")).not.toBeInTheDocument();
   });
 });

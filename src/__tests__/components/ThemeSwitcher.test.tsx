@@ -29,10 +29,13 @@ describe("ThemeSwitcher", () => {
     mockSetTheme.mockClear();
   });
 
-  it("renders nothing before the mount effect runs (hydration guard)", () => {
-    // SSR rendering never runs useEffect, so `mounted` stays false and the
-    // component hits its `if (!mounted) return null` early return.
-    expect(renderToStaticMarkup(<ThemeSwitcher />)).toBe("");
+  it("holds its space with a hidden placeholder before mount (hydration guard)", () => {
+    // SSR rendering never runs useEffect, so `mounted` stays false. The
+    // placeholder is the button's size, so the header does not shift.
+    const html = renderToStaticMarkup(<ThemeSwitcher />);
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain("h-9 w-9");
+    expect(html).not.toContain("<button");
   });
 
   it("renders when mounted", () => {
@@ -44,7 +47,8 @@ describe("ThemeSwitcher", () => {
   it("has aria-label for toggling to light mode when dark", () => {
     render(<ThemeSwitcher />);
     const button = screen.getByRole("button");
-    expect(button).toHaveAttribute("aria-label", "light");
+    // Named for the action, not the state.
+    expect(button).toHaveAttribute("aria-label", "switchToLight");
   });
 
   it("calls setTheme with 'light' when dark theme is active", () => {

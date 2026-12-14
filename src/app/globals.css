@@ -58,6 +58,8 @@
 
   p {
     line-height: 1.6;
+    /* No single word stranded on a paragraph's last line. */
+    text-wrap: pretty;
   }
 }
 

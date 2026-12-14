@@ -8,6 +8,7 @@ import "../globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { TransitionProvider } from "@/providers/TransitionProvider";
 import { siteConfig } from "@/config/site";
+import { THEME_COLORS } from "@/lib/ui";
 import { buildPersonJsonLd, buildWebSiteJsonLd } from "@/lib/structured-data";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -77,10 +78,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f10" },
-  ],
+  // The site's default theme; ThemeProvider retints it when the visitor switches.
+  themeColor: THEME_COLORS.dark,
 };
 
 export function generateStaticParams() {

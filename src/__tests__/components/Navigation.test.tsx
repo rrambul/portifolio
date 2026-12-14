@@ -50,6 +50,35 @@ describe("Navigation", () => {
     }
   });
 
+  it("marks the learning item as the current page on /learning", () => {
+    h.pathname.current = "/en/learning";
+    render(<Navigation />);
+    const learning = screen.getByRole("button", { name: "learning" });
+    expect(learning).toHaveAttribute("aria-current", "page");
+    expect(learning.className).toContain("text-emerald-700");
+    expect(screen.getByRole("button", { name: "about" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("moves focus into the mobile menu, and Escape closes it back onto the toggle", () => {
+    render(<Navigation />);
+    const toggle = screen.getByRole("button", { name: "openMenu" });
+    fireEvent.click(toggle);
+
+    const items = screen.getAllByRole("button", { name: "about" });
+    expect(items.at(-1)).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(screen.getByRole("button", { name: "closeMenu" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    const closed = screen.getByRole("button", { name: "openMenu" });
+    expect(closed).toHaveAttribute("aria-expanded", "false");
+    expect(closed).toHaveFocus();
+  });
+
   it("routes to the learning page instead of scrolling", () => {
     render(<Navigation />);
     fireEvent.click(screen.getByText("learning"));

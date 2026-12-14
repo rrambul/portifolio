@@ -26,10 +26,13 @@ beforeEach(() => {
 });
 
 describe("LanguageSwitcher", () => {
-  it("renders EN and PT options with the current locale checked", () => {
+  it("renders EN and PT as toggle buttons with the current locale pressed", () => {
     render(<LanguageSwitcher />);
-    expect(screen.getByLabelText("English")).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByLabelText("Português")).toHaveAttribute("aria-checked", "false");
+    expect(screen.getByRole("group")).toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("English")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Português")).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByLabelText("Português")).toHaveAttribute("lang", "pt");
   });
 
   it("switches to the other locale when clicked", () => {
@@ -47,6 +50,6 @@ describe("LanguageSwitcher", () => {
   it("reflects a PT locale", () => {
     h.locale.current = "pt";
     render(<LanguageSwitcher />);
-    expect(screen.getByLabelText("Português")).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByLabelText("Português")).toHaveAttribute("aria-pressed", "true");
   });
 });

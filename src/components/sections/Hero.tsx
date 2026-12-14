@@ -9,7 +9,7 @@ import { socialLinks, externalLinkProps } from "@/lib/social";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LiveStatus } from "@/components/ui/Status";
-import { focusRing } from "@/lib/ui";
+import { focusRing, readingColumn } from "@/lib/ui";
 
 /*
  * Editorial hero, built as a poster: a mono role eyebrow, the name set as large
@@ -36,7 +36,10 @@ export function Hero() {
   const t = useTranslations("hero");
   const locale = toLocale(useLocale());
 
-  const linkClass = `rounded-sm font-accent-mono text-sm text-zinc-600 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-emerald-700 hover:decoration-emerald-600/50 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-emerald-400 dark:hover:decoration-emerald-400/50 ${focusRing}`;
+  // `py-1.5` makes each link at least 32px tall to a thumb without moving the
+  // text, since the rows have the gap to absorb it.
+  const linkBase = `rounded-sm py-1.5 font-accent-mono text-zinc-600 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-emerald-700 hover:decoration-emerald-600/50 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-emerald-400 dark:hover:decoration-emerald-400/50 ${focusRing}`;
+  const linkClass = `${linkBase} text-sm`;
 
   return (
     <Section width="display" spacing="hero">
@@ -56,8 +59,10 @@ export function Hero() {
         {t("title")}
       </h1>
 
-      {/* Back to the reading column for everything below the name. */}
-      <div className="max-w-2xl">
+      {/* Back to the reading column for everything below the name: the same
+          content box and left edge as every section below, so only the name
+          hangs outside it. */}
+      <div className={readingColumn}>
         <p
           className="mt-8 text-xl text-balance text-zinc-600 dark:text-zinc-300 md:text-2xl animate-enter-fade-left"
           style={{ animationDelay: "0.34s" }}
@@ -71,34 +76,40 @@ export function Hero() {
           {t("currentlyAt")}
         </p>
 
-        {/* Actions and socials as one row of plain text links. The CTA is a
-            button (it scrolls, it doesn't navigate) styled like the links
-            but in the accent color so it still reads as the primary action. */}
-        <div
-          className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-3 animate-enter-fade-up"
-          style={{ animationDelay: "0.55s" }}
-        >
-          <button
-            onClick={() => scrollToSection("contact")}
-            className={`rounded-sm font-accent-mono text-sm text-emerald-700 underline decoration-emerald-600/40 underline-offset-4 transition-colors hover:decoration-emerald-600 dark:text-emerald-400 dark:decoration-emerald-400/40 dark:hover:decoration-emerald-400 ${focusRing}`}
-          >
-            {t("cta")}
-          </button>
-          <a href={`/api/cv?locale=${locale}`} className={linkClass}>
-            {t("downloadCV")}
-          </a>
-          {socialLinks.map(({ id, href, label }) => (
-            <a key={id} href={href} {...externalLinkProps(href)} className={linkClass}>
-              {label}
+        {/* The two actions, then the profiles on a quieter line of their own,
+            so the CV no longer weighs the same as a LinkedIn link. The CTA is
+            a button (it scrolls, it doesn't navigate) in the accent color. */}
+        <div className="mt-8 animate-enter-fade-up" style={{ animationDelay: "0.55s" }}>
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <button
+              onClick={() => scrollToSection("contact")}
+              className={`rounded-sm py-1.5 font-accent-mono text-sm text-emerald-700 underline decoration-emerald-600/40 underline-offset-4 transition-colors hover:decoration-emerald-600 dark:text-emerald-400 dark:decoration-emerald-400/40 dark:hover:decoration-emerald-400 ${focusRing}`}
+            >
+              {t("cta")}
+            </button>
+            <a href={`/api/cv?locale=${locale}`} download className={linkClass}>
+              {t("downloadCV")}
             </a>
-          ))}
+          </div>
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+            {socialLinks.map(({ id, href, label }) => (
+              <a
+                key={id}
+                href={href}
+                {...externalLinkProps(href)}
+                className={`${linkBase} text-xs`}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Release log: the signature, kept as a bare list. */}
         <div className="mt-20 animate-enter-fade" style={{ animationDelay: "0.65s" }}>
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="flex items-baseline gap-4">
             <Eyebrow>{t("latest")}</Eyebrow>
-            <LiveStatus className="shrink-0">{t("statusShipping")}</LiveStatus>
+            <LiveStatus>{t("statusShipping")}</LiveStatus>
           </div>
 
           <ul className="mt-4 space-y-2.5">
@@ -119,13 +130,14 @@ export function Hero() {
             ))}
           </ul>
 
+          {/* The full log is the Experience changelog. No aria-label: the
+              visible words are the accessible name. */}
           <button
-            onClick={() => scrollToSection("about")}
-            aria-label={t("scrollDown")}
-            className={`mt-6 flex items-center gap-1.5 rounded-sm font-accent-mono text-xs text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400 ${focusRing}`}
+            onClick={() => scrollToSection("experience")}
+            className={`mt-4 flex items-center gap-1.5 rounded-sm py-2 font-accent-mono text-xs text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-400 ${focusRing}`}
           >
             {t("fullLog")}
-            <FiArrowDown className="h-4 w-4" />
+            <FiArrowDown className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>

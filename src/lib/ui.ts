@@ -20,6 +20,28 @@ export const sectionWidth = {
 } as const;
 
 /**
+ * The horizontal frame every column shares: centered, with the same side
+ * padding. `Section` and the footer both go through it, so their left edges
+ * cannot drift apart.
+ */
+export const columnFrame = "mx-auto w-full px-4 sm:px-6";
+
+/**
+ * The reading column's content box: `max-w-2xl` minus `sm:px-6` on each side.
+ * The hero sits inside the wider `display` measure but puts everything under
+ * the name here, so it shares a left edge with every section below it and only
+ * the name hangs out of the column.
+ */
+export const readingColumn = "mx-auto w-full max-w-[39rem]";
+
+/**
+ * Line length for body paragraphs. The reading column is 624px, which at 16px
+ * Outfit is about 90 characters a line; 32em brings it to roughly 70. In `em`
+ * so it scales with the paragraph's own size.
+ */
+export const measure = "max-w-[32em]";
+
+/**
  * Vertical rhythm. Uniform padding gives every section the same weight and no
  * grouping, so the scale is deliberately uneven: `tight` glues a section to the
  * one above it, `loose` opens a new movement.
@@ -31,3 +53,10 @@ export const sectionSpacing = {
   normal: "py-16 md:py-20",
   loose: "py-24 md:py-32",
 } as const;
+
+/**
+ * Browser chrome colors (`<meta name="theme-color">`) per theme. Here rather
+ * than in ThemeProvider because the server layout reads the default, and a
+ * value exported from a client module reaches the server as a reference.
+ */
+export const THEME_COLORS = { light: "#fafafa", dark: "#0a0f10" } as const;
