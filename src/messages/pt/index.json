@@ -216,13 +216,6 @@
     "reading": "lendo agora",
     "undated": "sem data",
     "empty": "Nada registrado aqui ainda.",
-    "forge": {
-      "label": "na forja",
-      "lessons": "lições",
-      "module": "módulo {index} de {count}",
-      "finished": "todos os módulos planejados concluídos",
-      "snapshot": "Progresso de currículo do Mindforge, o app de aprendizado que estou construindo. Exportado em <date>{when}</date>, não é ao vivo."
-    },
     "types": {
       "article": "Artigo",
       "video": "Vídeo",

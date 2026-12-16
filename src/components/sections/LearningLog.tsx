@@ -28,7 +28,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LiveStatus } from "@/components/ui/Status";
-import { ForgeProgress } from "@/components/sections/ForgeProgress";
 import { focusRing } from "@/lib/ui";
 import { formatPeriod } from "@/lib/period";
 
@@ -139,7 +138,10 @@ function LearningRow({ entry, label }: { entry: LearningEntry; label: string }) 
       <span className="text-zinc-700 transition-colors group-hover:text-emerald-700 dark:text-zinc-300 dark:group-hover:text-emerald-400">
         {entry.title}
         {entry.source ? (
-          <span className="ml-2 font-accent-mono text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="font-accent-mono text-xs text-zinc-500 dark:text-zinc-400">
+            {/* A real space, not a margin: without one, a one-word title and
+                its source cannot wrap and run under the arrow on a phone. */}
+            {" "}
             {entry.source}
           </span>
         ) : null}
@@ -200,9 +202,8 @@ export function LearningLog() {
           as="h1"
         />
 
-        {/* Formal study first, then the curriculum I set myself, then what I
-            read. The degrees are not log entries, so they stay out of the
-            count in the heading. */}
+        {/* Formal study first, then what I read. The degrees are not log
+            entries, so they stay out of the count in the heading. */}
         {education.length > 0 && (
           <LogGroup label={tEducation("title")} className="mb-10">
             {education.map((entry) => (
@@ -221,10 +222,6 @@ export function LearningLog() {
             ))}
           </LogGroup>
         )}
-
-        <div className="mb-10">
-          <ForgeProgress />
-        </div>
 
         {total === 0 ? (
           <p className="font-accent-mono text-sm text-zinc-500 dark:text-zinc-400">

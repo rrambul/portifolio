@@ -216,13 +216,6 @@
     "reading": "currently reading",
     "undated": "undated",
     "empty": "Nothing logged here yet.",
-    "forge": {
-      "label": "in the forge",
-      "lessons": "lessons",
-      "module": "module {index} of {count}",
-      "finished": "every planned module finished",
-      "snapshot": "Curriculum progress from Mindforge, the learning app I am building. Exported on <date>{when}</date>, not live."
-    },
     "types": {
       "article": "Article",
       "video": "Video",

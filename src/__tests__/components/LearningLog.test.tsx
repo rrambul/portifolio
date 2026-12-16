@@ -11,14 +11,6 @@ vi.mock("next-intl", () => ({
 
 vi.mock("framer-motion");
 
-/**
- * Stubbed: the forge block reads its own snapshot and its own message keys, and
- * `ForgeProgress.test.tsx` owns it. What matters here is that the log renders it.
- */
-vi.mock("@/components/sections/ForgeProgress", () => ({
-  ForgeProgress: () => <div data-testid="forge" />,
-}));
-
 vi.mock("@/data/learning", () => ({
   getLearningByMonth: vi.fn(),
   getInProgress: vi.fn(),
@@ -69,11 +61,6 @@ describe("LearningLog", () => {
   it("renders the section with id 'learning'", () => {
     const { container } = render(<LearningLog />);
     expect(container.querySelector("#learning")).toBeInTheDocument();
-  });
-
-  it("renders the forge block above the log", () => {
-    render(<LearningLog />);
-    expect(screen.getByTestId("forge")).toBeInTheDocument();
   });
 
   it("shows the empty state when every group is empty", () => {
