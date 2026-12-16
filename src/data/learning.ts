@@ -89,6 +89,13 @@ export const learning: LearningEntry[] = [
     source: "strategizeyourcareer.com",
   },
   {
+    date: "2026-12-16",
+    title: "Microservices",
+    url: "https://martinfowler.com/articles/microservices.html",
+    type: "article",
+    source: "martinfowler.com",
+  },
+  {
     date: "2026-12-10",
     title: "The 4+1 View Model of Architecture",
     url: "https://mbafullcycle.s3.us-east-1.amazonaws.com/system-design/The_41_View_Model_of_Architecture.pdf",
