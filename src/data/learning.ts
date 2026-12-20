@@ -90,6 +90,13 @@ export const learning: LearningEntry[] = [
   },
   {
     date: "2026-12-20",
+    title: "CQRS",
+    url: "https://martinfowler.com/bliki/CQRS.html",
+    type: "article",
+    source: "martinfowler.com",
+  },
+  {
+    date: "2026-12-20",
     title: "What do you mean by “Event-Driven”?",
     url: "https://martinfowler.com/articles/201701-event-driven.html",
     type: "article",
