@@ -89,6 +89,13 @@ export const learning: LearningEntry[] = [
     source: "strategizeyourcareer.com",
   },
   {
+    date: "2026-12-20",
+    title: "What do you mean by “Event-Driven”?",
+    url: "https://martinfowler.com/articles/201701-event-driven.html",
+    type: "article",
+    source: "martinfowler.com",
+  },
+  {
     date: "2026-12-16",
     title: "Microservices",
     url: "https://martinfowler.com/articles/microservices.html",
